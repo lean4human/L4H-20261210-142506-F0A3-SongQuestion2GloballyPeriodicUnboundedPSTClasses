@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero diagonal excludes loops. A single conjugate pair per unordered pair excludes parallel edges and opposite arcs on the same unordered pair.",
+      "clause": "mixed-adjacency",
+      "conclusion": "Each admissible matrix represents one such labelled mixed graph, and relabelling any finite graph by Fin n gives a matrix of the required kind.",
+      "definitions": "Hermiticity makes the entries 1, i and −i occur in off-diagonal pairs (1,1), (i,−i) and (−i,i). The fourth possibility (0,0) encodes absence of an edge.",
+      "dependencies": "The matrix formulation uses Mathlib IsHermitian on complex matrices. Conjugation fixes 0 and 1 and swaps i and −i, which makes the encoding reversible.",
+      "hypotheses": "The hypothesis is exactly finite simple unweighted mixed adjacency. A graph may have only arcs or only undirected edges. The separate support graph supplies connectedness.",
+      "nonvacuity": "The zero matrix on one vertex encodes the edgeless one-vertex mixed graph. The matrix with off-diagonal ones on two vertices encodes one undirected edge.",
+      "quantifiers": "For each requested size the target chooses one natural number n and one matrix H indexed on both axes by Fin n. The diagonal and entry restrictions range over every relevant index.",
+      "scope_and_credit": "Song specifies the finite simple unweighted convention in S1.p1.1 and the entry and arc conventions in S2.p1.1. Weighted intermediate models are described separately in S2.p2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflexive paths permit the one-vertex connected graph, while distinct vertices in different support components violate the connectedness requirement.",
+      "clause": "connectivity",
+      "conclusion": "The Connected conjunct requires a path in the undirected support graph between any two vertices. The final target applies this predicate to the same H used for the walk.",
+      "definitions": "The underlying simple graph retains an edge whenever either entry of the pair is nonzero, thus forgetting the orientation of an arc.",
+      "dependencies": "The SimpleGraph symmetry statement follows by swapping the two indices and the two disjuncts. Irreflexivity follows from the explicit distinctness condition.",
+      "hypotheses": "For the admissible Hermitian matrix the two entries are simultaneously zero or simultaneously nonzero. This makes the symmetric support condition coincide with Song’s underlying graph.",
+      "nonvacuity": "The single undirected edge with two endpoints has connected support, as does the spanning tree of Song’s nine-vertex example in S7.SS2.p2.4.",
+      "quantifiers": "Adjacency tests every distinct pair of vertex indices. Connectedness is imposed on the chosen witness graph for each size threshold.",
+      "scope_and_credit": "Song S1.p1.1 and S2.p3.1 fix the underlying undirected graph convention. Strong connectivity of the directed arcs is outside the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero gives the identity and reversing the sign of time inverts the unitary evolution. These cases agree with the source’s definition allowing all real times.",
+      "clause": "time-evolution",
+      "conclusion": "The Lean evolution has the same sign and time dependence as the manuscript. It supplies both the transfer amplitudes and the common return condition.",
+      "definitions": "The expression NormedSpace.exp takes the matrix obtained by scalar multiplication of H by −i times the complex embedding of t. It is the matrix exponential in Song’s equation (2.1).",
+      "dependencies": "The Mathlib matrix norm scope supplies the normed matrix algebra for the exponential. Unitarity follows mathematically from the Hermiticity hypothesis and real time.",
+      "hypotheses": "The entries are complex and H is Hermitian in the target, so the exponent is skew-Hermitian for every real time. The matrix is finite-dimensional.",
+      "nonvacuity": "The exponential is defined at all real times for each finite admissible H. At zero it provides concrete diagonal transfer amplitudes of modulus one.",
+      "quantifiers": "The evolution is defined for each real t and for the fixed witness matrix H. Transfer times and the global return time are then quantified in their respective definitions.",
+      "scope_and_credit": "Song S1.p2.1 and equation (2.1) use the negative sign. The frozen target uses the Hermitian adjacency Hamiltonian throughout.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The criterion includes b equal to a at zero time. Negative time is allowed, and conjugate transposition of the walk exchanges a transfer with its inverse.",
+      "clause": "perfect-state-transfer",
+      "conclusion": "Amplitude at destination row b and source column a has modulus one exactly when the evolution sends the source basis vector to a unit multiple of the destination basis vector.",
+      "definitions": "A unitary column has total squared norm one. An entry of modulus one forces every other entry of that column to vanish and the distinguished entry to supply the unit phase.",
+      "dependencies": "The implication from the vector condition to the modulus condition reads off the destination coordinate. Its converse uses the unit norm of a column of the evolution.",
+      "hypotheses": "The fixed graph supplies a Hermitian H, so its real-time evolution is unitary. The vector symbols denote the coordinate columns for the indicated vertices.",
+      "nonvacuity": "The diagonal entry at time zero has modulus one for every source vertex, so the amplitude condition can hold even for a stationary source.",
+      "quantifiers": "For a fixed source a and candidate destination b, the class tests existence of a real time. The manuscript’s vector condition also allows a complex unit phase at that time.",
+      "scope_and_credit": "Song equation (2.2) and S2.p4.3 give both forms. The frozen Lean uses the amplitude criterion with the same destination-source index order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When t equals zero the source is included. More times do not increase the count unless they produce a different destination, and a stationary source can have a singleton class.",
+      "clause": "complete-class",
+      "conclusion": "The filter contains all and only reachable vertices and counts each destination once even if it is reached at multiple times.",
+      "definitions": "Filtering the universal finite set by the modulus-one transfer predicate implements the complete equivalence class T_H(a) from equation (2.3).",
+      "dependencies": "The filter uses classical decidability of an existential predicate on real times. The finite vertex enumeration determines its cardinality without any finiteness assumption on transfer times.",
+      "hypotheses": "The definition uses the chosen finite vertex set and the same Hermitian adjacency H that supplies connectivity and global periodicity in the target.",
+      "nonvacuity": "Every inhabited witness class contains its source by the time-zero identity. The theorem’s nine-vertex example exhibits a class with a distinct second vertex.",
+      "quantifiers": "Finset.univ supplies every vertex b of the chosen finite graph. Each qualifying b has its own existential real time, for the single fixed source a and fixed H.",
+      "scope_and_credit": "Song S2.p5 and equation (2.3) define the full class. The target asks for cardinality, without prescribing a normalized transfer set or a transfer between all targets at one time.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The time-zero identity is excluded from the witnesses by 0 < T. The condition permits any positive global period and any unit phase, including phase one.",
+      "clause": "global-periodicity",
+      "conclusion": "Every vertex state returns simultaneously with the same phase at T. The condition is a matrix equality on the entire vertex space.",
+      "definitions": "The scalar multiple of the identity matrix represents the same phase on every coordinate and zero in all off-diagonal entries, as in Song’s global-period definition.",
+      "dependencies": "The equality refers to the Mathlib identity matrix on Fin n and its complex scalar action. Neither eigenvalue-support normalization nor a minimum period is part of this condition.",
+      "hypotheses": "The return time is strictly positive and the scalar has complex norm one. The H being exponentiated is the adjacency matrix in the complete-class filter.",
+      "nonvacuity": "Song’s nine-vertex example has a positive global period with identity return. For the one-vertex zero matrix every positive time gives identity return.",
+      "quantifiers": "For the chosen matrix H a single real T and a single complex phase are existentially quantified for the entire matrix equality. Lean names the phase gamma.",
+      "scope_and_credit": "Song S2.p9.1 defines global periodicity. S8.p2.1 explicitly identifies the gap between the existing vertex-periodic constructions and the global requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The public statement ranges over positive integers. Lean also checks k = 0, which follows by reusing any witness for k = 1. The vertex witness excludes the empty graph.",
+      "clause": "unbounded-size",
+      "conclusion": "The affirmative proposition expresses unboundedness of achievable class sizes. Its negation gives a natural threshold such that every admissible complete class has cardinality strictly below it.",
+      "definitions": "The proposition uses the natural-number cardinality of the complete class. Its inequality k ≤ card is the manuscript’s lower bound written with the operands exchanged.",
+      "dependencies": "The target depends on the five frozen definitions and ordinary finite-cardinality order. It does not invoke a classification, a theorem about exact normalized transfer times or a proof of the desired assertion.",
+      "hypotheses": "The witnesses must have Hermitian mixed adjacency, connected undirected support and a positive whole-matrix return with one unit phase.",
+      "nonvacuity": "Theorem 7.3 supplies thresholds one and two. These cases show that admissible positive size occurs, while the arbitrary-threshold conclusion is exactly the open question.",
+      "quantifiers": "For every natural threshold k the target may choose its own finite graph and source a. All graph hypotheses and the class-size inequality hold simultaneously for those witnesses.",
+      "scope_and_credit": "The quantified assertion belongs to Xingkun Song’s Question 2 in arXiv:2610.08333v1. The fixed Cayley classification concerns the independent second branch of Question 4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8d8599db66927957f79432d5943ef0c497f17f83b4835a4eb9170e62e1e90f5",
+  "repository": "lean4human/L4H-20261210-142506-F0A3-SongQuestion2GloballyPeriodicUnboundedPSTClasses",
+  "reviewer_operation": "site-review-o9BGekGnA2yLx8oRa3OBwqYk788XsRIBGeBg-kiX9ww",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the complete Question 2 proposition and its definitions in Sections 1 and 2. The independent source and frozen text checks identify the finite unweighted mixed graph, underlying connectivity, common Hamiltonian and all-real-time transfer, the complete class, the positive scalar matrix return and the unbounded quantifier. The extra Lean threshold zero is implied by threshold one. The known partial results in Section 8 and the independent Question 4 declaration supply context for the open classification.",
+  "source_digest": "c17d43b34d7b5466c5a706a80dc67dd6cd80c25a7999eaedff8944891b885f17",
+  "target_id": "proposition"
+}

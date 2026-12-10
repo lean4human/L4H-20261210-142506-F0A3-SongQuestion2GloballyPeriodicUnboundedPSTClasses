@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X$ be a finite unweighted mixed graph whose underlying undirected graph is simple. Connectedness refers to that underlying graph. The Hermitian adjacency matrix $H$ has zero diagonal. An undirected edge $ab$ gives $H_{a,b}=H_{b,a}=1$, and an arc $a\\to b$ gives $H_{a,b}=\\mathrm{i}$ and $H_{b,a}=-\\mathrm{i}$. All other entries are zero.",
+      "id": "mixed-adjacency",
+      "lean_fragment": "def SongQuestion2.IsMixedAdjacency {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  H.IsHermitian ∧ (∀ a, H a a = 0) ∧\n    ∀ a b, H a b = 0 ∨ H a b = 1 ∨ H a b = Complex.I ∨ H a b = -Complex.I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Connectedness refers to that underlying graph.",
+      "id": "connectivity",
+      "lean_fragment": "def SongQuestion2.underlyingGraph {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) :\n    SimpleGraph (Fin n) where\n  Adj a b := a ≠ b ∧ (H a b ≠ 0 ∨ H b a ≠ 0)\n  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The walk is $U_H(t)=\\exp(-\\mathrm{i}tH)$ for $t\\in\\mathbb{R}$.",
+      "id": "time-evolution",
+      "lean_fragment": "def SongQuestion2.evolution {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)\n    (t : ℝ) : Matrix (Fin n) (Fin n) ℂ :=\n  NormedSpace.exp ((-Complex.I * (t : ℂ)) • H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Perfect state transfer (PST) from $a$ to $b$ at time $t$ means $U_H(t)\\mathbf{e}_a=\\gamma\\mathbf{e}_b$ for some $\\gamma\\in\\mathbb{C}$ with $\\lvert\\gamma\\rvert=1$, where $\\mathbf{e}_a$ and $\\mathbf{e}_b$ are standard basis vectors. Equivalently, $\\lvert U_H(t)_{b,a}\\rvert=1$.",
+      "id": "perfect-state-transfer",
+      "lean_fragment": "∃ t : ℝ, ‖SongQuestion2.evolution H t b a‖ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Using all real times, the complete PST class is\n$$\n\\mathcal{T}_H(a)=\\{b\\in V(X):\\exists t\\in\\mathbb{R},\\ \\lvert U_H(t)_{b,a}\\rvert=1\\}.\n$$",
+      "id": "complete-class",
+      "lean_fragment": "def SongQuestion2.completePSTClass {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)\n    (a : Fin n) : Finset (Fin n) := by\n  classical\n  exact Finset.univ.filter fun b => ∃ t : ℝ, ‖SongQuestion2.evolution H t b a‖ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same graph $X$ is globally periodic if some $T>0$ and some $\\omega\\in\\mathbb{C}$ with $\\lvert\\omega\\rvert=1$ satisfy $U_H(T)=\\omega I$ as a matrix identity on the whole vertex space.",
+      "id": "global-periodicity",
+      "lean_fragment": "def SongQuestion2.GloballyPeriodic {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ∃ (T : ℝ) (γ : ℂ), 0 < T ∧ ‖γ‖ = 1 ∧\n    SongQuestion2.evolution H T = γ • (1 : Matrix (Fin n) (Fin n) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can complete PST classes have arbitrarily large size in connected globally periodic mixed graphs?\n\nIn other words, for every positive integer $k$, does there exist a connected globally periodic mixed graph and a vertex $a$ in that graph with $\\lvert\\mathcal{T}_H(a)\\rvert\\ge k$?",
+      "id": "unbounded-size",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, ∃ (n : ℕ) (H : Matrix (Fin n) (Fin n) ℂ) (a : Fin n),\n    SongQuestion2.IsMixedAdjacency H ∧ (SongQuestion2.underlyingGraph H).Connected ∧\n    SongQuestion2.GloballyPeriodic H ∧ k ≤ (SongQuestion2.completePSTClass H a).card\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-97c4fc32319eb0ab7e7ae783cbb2be7e4f4a987e",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the affirmative question by allowing the finite graph and source vertex to depend on the requested lower bound. Matrix evolution controls both reachability and the common return.",
+      "credit": "Xingkun Song posed Question 2 in arXiv:2610.08333v1. Corollary 6.9 gives arbitrary sizes with vertex periodicity, and Theorem 7.3 gives a globally periodic example with a two-vertex complete class.",
+      "motivation": "Song asks whether complete perfect state transfer classes can grow without bound when the walk on a connected mixed graph has a common positive return time and phase on the entire vertex space.",
+      "statement": "Can complete PST classes have arbitrarily large size in connected globally periodic mixed graphs?\n\nIn other words, for every positive integer $k$, does there exist a connected globally periodic mixed graph and a vertex $a$ in that graph with $\\lvert\\mathcal{T}_H(a)\\rvert\\ge k$?",
+      "title": "Song’s Question 2 on unbounded complete PST class size in globally periodic mixed graphs"
+    },
+    "zh": {
+      "contribution": "Lean 将肯定方向写成对任意自然数下界存在一张连通有限混合图和一个源顶点。同一厄米邻接矩阵定义完整转移类和全局回归。",
+      "credit": "问题 2 出处为 Xingkun Song 的 arXiv:2610.08333v1。推论 6.9 给出具有顶点周期性的任意类大小构造。定理 7.3 给出具有二元完整类的全局周期实例。",
+      "motivation": "Xingkun Song 问，在整张连通混合图的量子行走以同一时间和同一相位回归的条件下，完整完美态转移类的大小能否无界。",
+      "statement": "在连通且全局周期的混合图中，完整完美态转移类能否有任意大的大小？\n\n换言之，对每个正整数 $k$，是否存在一张连通且全局周期的混合图以及该图中的一个顶点 $a$，使 $\\lvert\\mathcal{T}_H(a)\\rvert\\ge k$？",
+      "title": "全局周期混合图中的完整完美态转移类大小是否无界（Song 问题 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142506-F0A3-SongQuestion2GloballyPeriodicUnboundedPSTClasses",
+  "review_scope": {
+    "boundary_cases": "The k = 0 case follows by using a witness for k = 1. Zero transfer time includes the source itself. The global period is always strictly positive.",
+    "correspondence": {
+      "conclusion": "For every size threshold, some admissible graph has a source whose complete class has at least that many vertices. The witnesses may depend on the threshold.",
+      "correspondence": "The paired adjacency entries encode one edge type or absence of an edge, matrix row b and column a give the transfer amplitude, and filtering every destination recovers the exact class.",
+      "definitions": "Sections 1 and 2 give the finite simple unweighted mixed graph convention, Hermitian adjacency, matrix exponential, transfer amplitude, complete class, and one positive global period with a unit phase.",
+      "hypotheses": "Admissible matrices are Hermitian with zero diagonal and entries 0, 1, i or −i. Their undirected support is connected, and a single positive time gives the whole-matrix scalar return.",
+      "reviewer": "site-review-o9BGekGnA2yLx8oRa3OBwqYk788XsRIBGeBg-kiX9ww",
+      "scope": "The target is the affirmative proposition of Question 2. The distinct normalization, extremal-order, regular-graph and Cayley questions have separate locations in the paper.",
+      "source_statement": "Question 2 asks whether complete PST classes can have arbitrarily large size in connected globally periodic mixed graphs. The following paragraph states that the vertex-periodic construction and the nine-vertex example leave this question open."
+    },
+    "dependencies": "The mathematical correspondence uses the matrix exponential of a skew-Hermitian exponent, unitarity for the scalar and vector criteria, and finite enumeration of vertex destinations.",
+    "domains": "The threshold and matrix order are natural numbers, vertices are elements of Fin n, all evolution times are real, and the matrices and scalar phases are complex.",
+    "nonvacuity": "A one-vertex mixed graph has a singleton complete class and a global return. Theorem 7.3 exhibits a connected globally periodic graph with a two-vertex complete class.",
+    "preparer": "site-publication-97c4fc32319eb0ab7e7ae783cbb2be7e4f4a987e",
+    "reviewer": "site-review-o9BGekGnA2yLx8oRa3OBwqYk788XsRIBGeBg-kiX9ww",
+    "source_sha256": "c17d43b34d7b5466c5a706a80dc67dd6cd80c25a7999eaedff8944891b885f17",
+    "target_digest": "c7d45d55d64280e8608c9347a861d8d9c98d6851f42aeffe55e5f47609e3cba5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingkun Song"
+    ],
+    "locator": "Section 8, Question 2 (Thmquestion2), and the paragraph immediately after it (S8.p2).",
+    "path": "README.md",
+    "prior_credit": "Xingkun Song posed Question 2, constructed complete PST classes of arbitrary finite size with vertex periodicity in Corollary 6.9, and exhibited a globally periodic graph with a complete class of size two in Theorem 7.3.",
+    "revision": "97c4fc32319eb0ab7e7ae783cbb2be7e4f4a987e",
+    "sha256": "c17d43b34d7b5466c5a706a80dc67dd6cd80c25a7999eaedff8944891b885f17"
+  },
+  "source_digest": "c17d43b34d7b5466c5a706a80dc67dd6cd80c25a7999eaedff8944891b885f17",
+  "sources": {
+    "README.md": {
+      "sha256": "c17d43b34d7b5466c5a706a80dc67dd6cd80c25a7999eaedff8944891b885f17"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\n/-- The Hermitian adjacency matrices of finite unweighted mixed graphs. -/\ndef SongQuestion2.IsMixedAdjacency {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  H.IsHermitian ∧ (∀ a, H a a = 0) ∧\n    ∀ a b, H a b = 0 ∨ H a b = 1 ∨ H a b = Complex.I ∨ H a b = -Complex.I\n\n/-- The graph used for connectedness, with directions forgotten. -/\ndef SongQuestion2.underlyingGraph {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) :\n    SimpleGraph (Fin n) where\n  Adj a b := a ≠ b ∧ (H a b ≠ 0 ∨ H b a ≠ 0)\n  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- The walk generated by the Hermitian adjacency matrix. -/\nnoncomputable def SongQuestion2.evolution {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)\n    (t : ℝ) : Matrix (Fin n) (Fin n) ℂ :=\n  NormedSpace.exp ((-Complex.I * (t : ℂ)) • H)\n\n/-- One positive time gives a common unit phase on the entire vertex space. -/\ndef SongQuestion2.GloballyPeriodic {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ∃ (T : ℝ) (γ : ℂ), 0 < T ∧ ‖γ‖ = 1 ∧\n    SongQuestion2.evolution H T = γ • (1 : Matrix (Fin n) (Fin n) ℂ)\n\n/-- All vertices reachable by perfect state transfer from a, at any real time. -/\nnoncomputable def SongQuestion2.completePSTClass {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)\n    (a : Fin n) : Finset (Fin n) := by\n  classical\n  exact Finset.univ.filter fun b => ∃ t : ℝ, ‖SongQuestion2.evolution H t b a‖ = 1\n\n/-- The affirmative assertion in Xingkun Song's Question 2, arXiv:2610.08333v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, ∃ (n : ℕ) (H : Matrix (Fin n) (Fin n) ℂ) (a : Fin n),\n    SongQuestion2.IsMixedAdjacency H ∧ (SongQuestion2.underlyingGraph H).Connected ∧\n    SongQuestion2.GloballyPeriodic H ∧ k ≤ (SongQuestion2.completePSTClass H a).card\n",
+    "state": "preparing",
+    "target_digest": "c7d45d55d64280e8608c9347a861d8d9c98d6851f42aeffe55e5f47609e3cba5"
+  },
+  "target_id": "proposition"
+}
