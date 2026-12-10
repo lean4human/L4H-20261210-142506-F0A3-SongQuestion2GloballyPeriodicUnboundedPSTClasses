@@ -24,6 +24,30 @@
           "value": "本题考察量子行走在整张图上以同一相位回归时，完整完美态转移类的大小是否无界。"
         }
       },
+      "review": {
+        "boundary_cases": "The k = 0 case follows by using a witness for k = 1. Zero transfer time includes the source itself. The global period is always strictly positive.",
+        "correspondence": {
+          "conclusion": "For every size threshold, some admissible graph has a source whose complete class has at least that many vertices. The witnesses may depend on the threshold.",
+          "correspondence": "The paired adjacency entries encode one edge type or absence of an edge, matrix row b and column a give the transfer amplitude, and filtering every destination recovers the exact class.",
+          "definitions": "Sections 1 and 2 give the finite simple unweighted mixed graph convention, Hermitian adjacency, matrix exponential, transfer amplitude, complete class, and one positive global period with a unit phase.",
+          "hypotheses": "Admissible matrices are Hermitian with zero diagonal and entries 0, 1, i or −i. Their undirected support is connected, and a single positive time gives the whole-matrix scalar return.",
+          "reviewer": "site-review-o9BGekGnA2yLx8oRa3OBwqYk788XsRIBGeBg-kiX9ww",
+          "scope": "The target is the affirmative proposition of Question 2. The distinct normalization, extremal-order, regular-graph and Cayley questions have separate locations in the paper.",
+          "source_statement": "Question 2 asks whether complete PST classes can have arbitrarily large size in connected globally periodic mixed graphs. The following paragraph states that the vertex-periodic construction and the nine-vertex example leave this question open."
+        },
+        "dependencies": "The mathematical correspondence uses the matrix exponential of a skew-Hermitian exponent, unitarity for the scalar and vector criteria, and finite enumeration of vertex destinations.",
+        "domains": "The threshold and matrix order are natural numbers, vertices are elements of Fin n, all evolution times are real, and the matrices and scalar phases are complex.",
+        "evidence": {
+          "audit_sha256": "90709915bd45e0d80e914909ec8a6a492449b96371309ff6c89e7201146eaf65",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c8d8599db66927957f79432d5943ef0c497f17f83b4835a4eb9170e62e1e90f5"
+        },
+        "nonvacuity": "A one-vertex mixed graph has a singleton complete class and a global return. Theorem 7.3 exhibits a connected globally periodic graph with a two-vertex complete class.",
+        "preparer": "site-publication-97c4fc32319eb0ab7e7ae783cbb2be7e4f4a987e",
+        "reviewer": "site-review-o9BGekGnA2yLx8oRa3OBwqYk788XsRIBGeBg-kiX9ww",
+        "source_sha256": "c17d43b34d7b5466c5a706a80dc67dd6cd80c25a7999eaedff8944891b885f17",
+        "target_digest": "c7d45d55d64280e8608c9347a861d8d9c98d6851f42aeffe55e5f47609e3cba5"
+      },
       "source": {
         "authors": [
           "Xingkun Song"
@@ -34,7 +58,7 @@
         "revision": "97c4fc32319eb0ab7e7ae783cbb2be7e4f4a987e",
         "sha256": "c17d43b34d7b5466c5a706a80dc67dd6cd80c25a7999eaedff8944891b885f17"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c7d45d55d64280e8608c9347a861d8d9c98d6851f42aeffe55e5f47609e3cba5"
     }
   }
