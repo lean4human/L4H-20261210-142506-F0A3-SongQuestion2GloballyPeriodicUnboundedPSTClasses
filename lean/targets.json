@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142506-F0A3-SongQuestion2GloballyPeriodicUnboundedPSTClasses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Can complete PST classes have arbitrarily large size in connected globally periodic mixed graphs?\n\nIn other words, for every positive integer $k$, does there exist a connected globally periodic mixed graph and a vertex $a$ in that graph with $\\lvert\\mathcal{T}_H(a)\\rvert\\ge k$?",
+          "title": "Song’s Question 2 on unbounded complete PST class size in globally periodic mixed graphs",
+          "value": "The question asks how large a complete PST class can be when the walk returns up to one common phase on the entire graph."
+        },
+        "zh": {
+          "statement": "在连通且全局周期的混合图中，完整完美态转移类能否有任意大的大小？\n\n换言之，对每个正整数 $k$，是否存在一张连通且全局周期的混合图以及该图中的一个顶点 $a$，使 $\\lvert\\mathcal{T}_H(a)\\rvert\\ge k$？",
+          "title": "全局周期混合图中的完整完美态转移类大小是否无界（Song 问题 2）",
+          "value": "本题考察量子行走在整张图上以同一相位回归时，完整完美态转移类的大小是否无界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xingkun Song"
+        ],
+        "locator": "Section 8, Question 2 (Thmquestion2), and the paragraph immediately after it (S8.p2).",
+        "path": "README.md",
+        "prior_credit": "Xingkun Song posed Question 2, constructed complete PST classes of arbitrary finite size with vertex periodicity in Corollary 6.9, and exhibited a globally periodic graph with a complete class of size two in Theorem 7.3.",
+        "revision": "97c4fc32319eb0ab7e7ae783cbb2be7e4f4a987e",
+        "sha256": "c17d43b34d7b5466c5a706a80dc67dd6cd80c25a7999eaedff8944891b885f17"
+      },
+      "state": "preparing",
+      "target_digest": "c7d45d55d64280e8608c9347a861d8d9c98d6851f42aeffe55e5f47609e3cba5"
+    }
+  }
 }
